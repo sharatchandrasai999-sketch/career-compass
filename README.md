@@ -1,10 +1,34 @@
-# Career Compass
+# 🧭 Career Compass: a live job radar with visa screening
 
-A live job radar for AI, data, and software roles. It pulls real postings from company career boards and screens them for visa and sponsorship wording, so you can spot likely sponsors faster.
+[![Live site](https://img.shields.io/badge/live%20site-open-brightgreen)](https://sharatchandrasai999-sketch.github.io/career-compass/) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e) ![Python](https://img.shields.io/badge/python-snapshot%20builder-blue) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-scheduled-2088ff) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/career-compass)
 
-Live demo: https://sharatchandrasai999-sketch.github.io/career-compass/
+**Hundreds of AI and data roles were posted this week. Which ones are fresh, a good fit, and likely to sponsor a visa?**
 
-No signup. No server. No tracking. The site runs in your browser.
+A live job radar for AI, data, and software roles. It pulls real postings from company career boards and screens them for visa and sponsorship wording, so you can spot likely sponsors faster. No signup. No server. No tracking. The site runs in your browser.
+
+| | |
+|---|---|
+| ▶️ **Live site** | [sharatchandrasai999-sketch.github.io/career-compass](https://sharatchandrasai999-sketch.github.io/career-compass/) |
+| 💻 **Code** | this repo: `app.js` (site logic) and `fetch_jobs.py` (snapshot builder) |
+| 🔄 **Data** | a GitHub Action snapshot plus a "Pull live now" button |
+
+![Career Compass live site on 2026-12-20: 401 matching AI roles, hiring hotspots, visa labels per posting](docs/screenshots/live-site.png)
+
+*Screenshot: the live site on 2026-12-20 (Artificial Intelligence, best match). Counts change with every snapshot.*
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Career boards<br/>Greenhouse, Lever, Ashby,<br/>Workday, ...] --> B[fetch_jobs.py<br/>GitHub Action]
+    B --> C[(jobs.json snapshot)]
+    A --> D[Pull live now<br/>from your browser]
+    C --> E[Merge + filter<br/>major, seniority, freshness]
+    D --> E
+    E --> F[Visa screening<br/>keyword rules]
+    F --> G[Ranked list +<br/>local application log]
+    G --> H[Tailored resume PDF<br/>keyword gap report]
+```
 
 ## What it does
 
